@@ -62,6 +62,9 @@ message WCMessages {
 
     WCAPIGetLoadSharingNetworkStateRequest get_load_sharing_network_state_request = 11;
     WCAPIGetLoadSharingNetworkStateResponse get_load_sharing_network_state_response = 12;
+
+    WCAPIConfigureOcppSettingsRequest configure_ocpp_settings_request = 45;
+    WCAPIConfigureOcppSettingsResponse configure_ocpp_settings_response = 46;
   }
 }
 
@@ -81,6 +84,7 @@ message WCAPIGetConfigResponse {
   NetworkInterface wifi = 3;
   repeated WCMeterInterface meters = 4;
   WCChargeScheduleConfigStatus charge_schedule = 5;
+  WCOcppSettings ocpp_settings = 6;
 }
 
 message WCAPIGetLoadSharingNetworkStateRequest {
@@ -179,6 +183,25 @@ message WCAPIConfigureSettingsRequest {
 
 message WCAPIConfigureSettingsResponse {
   WCSettings settings = 1;
+}
+
+message WCAPIConfigureOcppSettingsRequest {
+  WCOcppSettings settings = 1;
+}
+
+message WCAPIConfigureOcppSettingsResponse {
+  WCOcppSettings settings = 1;
+  int32 status = 2;
+}
+
+message WCOcppSettings {
+  string connection_url = 1;
+  string chargepoint_id = 2;
+  int32 version = 3;
+  int32 security_profile = 4;
+  bool enable = 5;
+  string provider_name = 6;
+  int32 scope = 7;
 }
 
 message WCSettings {

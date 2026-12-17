@@ -1,0 +1,24 @@
+payload {
+  delivery_channel: 1
+  sender {
+    local: 1
+  }
+  recipient {
+    din: "<ENTER DIN FROM /tedapi/din HERE>"
+  }
+  wc {
+    configure_ocpp_settings_request {
+      settings {
+        connection_url: "ws://192.0.2.10:9000/WC3-TEST"
+        chargepoint_id: "WC3-TEST"
+        version: 1
+        security_profile: 1
+        enable: true
+        provider_name: "Home Assistant"
+      }
+    }
+  }
+}
+external_auth {
+  type: 1
+}
